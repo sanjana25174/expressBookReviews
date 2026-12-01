@@ -72,5 +72,50 @@ public_users.get('/review/:isbn', function (req, res) {
   }
   return res.status(404).json({ message: "Book not found" });
 });
+// Task 10: Get all books using async callback function
+public_users.get('/asyncbooks', async function (req, res) {
+    try {
+        const response = await axios.get('http://localhost:5000/');
+        return res.status(200).json(response.data);
+    } catch (error) {
+        return res.status(404).json({ message: error.message });
+    }
+});
 
+// Task 11: Search by ISBN using Promises
+public_users.get('/promise/isbn/:isbn', function (req, res) {
+    const isbn = req.params.isbn;
+
+    axios.get(`http://localhost:5000/isbn/${isbn}`)
+        .then(response => {
+            res.status(200).json(response.data);
+        })
+        .catch(error => {
+            res.status(404).json({ message: error.message });
+        });
+});
+
+// Task 12: Search by Author
+public_users.get('/async/author/:author', async function (req, res) {
+    const author = req.params.author;
+
+    try {
+        const response = await axios.get(`http://localhost:5000/author/${author}`);
+        res.status(200).json(response.data);
+    } catch (error) {
+        res.status(404).json({ message: error.message });
+    }
+});
+
+// Task 13: Search by Title
+public_users.get('/async/title/:title', async function (req, res) {
+    const title = req.params.title;
+
+    try {
+        const response = await axios.get(`http://localhost:5000/title/${title}`);
+        res.status(200).json(response.data);
+    } catch (error) {
+        res.status(404).json({ message: error.message });
+    }
+});
 module.exports.general = public_users;
